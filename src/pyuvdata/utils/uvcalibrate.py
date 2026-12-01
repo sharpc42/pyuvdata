@@ -272,10 +272,12 @@ def uvcalibrate(
         in uvcal. Default is False. Currently not implemented.
     flip_gain_conj : bool, optional
         This function uses the UVData ant_1_array and ant_2_array to specify the
-        antennas in the UVCal object. By default, the conjugation convention, which
-        follows the UVData convention (i.e. ant2 - ant1), is that the applied
-        gain = ant1_gain * conjugate(ant2_gain). If the other convention is required,
-        set flip_gain_conj=True.
+        antennas in the UVCal object. UVData's conjugation convention (ant2 - ant1)
+        is that the applied gain = conjugate(ant1_gain) * ant2_gain. Flip this (set
+        to True) if calibration was done with gains conjugated opposite to the
+        baselines. Leave False if gains were calibrated matching their visibilities'
+        baseline conjugation. (For calibration with ant1>ant2 instead, this amounts
+        to overall conjugating the gains along with UVData's conjugation of the data.)
     delay_convention : str, optional
         Exponent sign to use in conversion of 'delay' to 'gain' cal_type
         if the input uvcal is not inherently 'gain' cal_type. Default to 'minus'.
@@ -843,15 +845,17 @@ def uvcalibrate(
 
             uvcal_key1 = (uvcal_ant1_num, feed1)
             uvcal_key2 = (uvcal_ant2_num, feed2)
+            # flip from conj(g1)*g2 to g1*conj(g2)
             if flip_gain_conj:
-                gain = (
-                    np.conj(uvcal_use.get_gains(uvcal_key1))
-                    * uvcal_use.get_gains(uvcal_key2)
-                ).T  # transpose to match uvdata shape
-            else:
                 gain = (
                     uvcal_use.get_gains(uvcal_key1)
                     * np.conj(uvcal_use.get_gains(uvcal_key2))
+                ).T  # transpose to match uvdata shape
+            # leave to match uvdata conjugation
+            else:
+                gain = (
+                    np.conj(uvcal_use.get_gains(uvcal_key1))
+                    * uvcal_use.get_gains(uvcal_key2)
                 ).T  # tranpose to match uvdata shape
             flag = (uvcal_use.get_flags(uvcal_key1) | uvcal_use.get_flags(uvcal_key2)).T
 

@@ -13,6 +13,8 @@ Jones term per spectral window. Solutions are matched to the data window by wind
 a Jones term on flex-Jones objects.
 
 ### Changed
+- `utils.uvcalibrate` sets `flip_gain_conj` to have gain conjugation match `UVData`
+conjugation convention by default, and existing tests are updated to match this.
 - `UVCal.convert_to_flex_jones` numbers spectral windows the same way that
 `UVData.convert_to_flex_pol` does, so that a matching `UVData` and `UVCal` objects
 convert to the same window numbers.

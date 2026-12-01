@@ -316,9 +316,9 @@ def test_uvcalibrate(
     ant2 = (13, "Jxx")
 
     if flip_gain_conj:
-        gain_product = (uvc.get_gains(ant1).conj() * uvc.get_gains(ant2)).T
-    else:
         gain_product = (uvc.get_gains(ant1) * uvc.get_gains(ant2).conj()).T
+    else:
+        gain_product = (uvc.get_gains(ant1).conj() * uvc.get_gains(ant2)).T
 
     if time_range is not None and time_range != "Ntimes":
         gain_product = gain_product[:, np.newaxis]
@@ -481,7 +481,7 @@ def test_uvcalibrate_extra_cal_antennas(uvcalibrate_data):
 
     np.testing.assert_array_almost_equal(
         uvdcal.get_data(key),
-        uvd.get_data(key) / (uvc.get_gains(ant1) * uvc.get_gains(ant2).conj()).T,
+        uvd.get_data(key) / (uvc.get_gains(ant1).conj() * uvc.get_gains(ant2)).T,
     )
 
 
@@ -602,7 +602,7 @@ def test_uvcalibrate_single_time_types(uvcalibrate_data, time_range):
 
         np.testing.assert_array_almost_equal(
             uvdcal.get_data(key),
-            uvd.get_data(key) / (uvc.get_gains(ant1) * uvc.get_gains(ant2).conj()).T,
+            uvd.get_data(key) / (uvc.get_gains(ant1).conj() * uvc.get_gains(ant2)).T,
         )
 
         # then change time_range to get warnings
@@ -631,7 +631,7 @@ def test_uvcalibrate_single_time_types(uvcalibrate_data, time_range):
 
         np.testing.assert_array_almost_equal(
             uvdcal.get_data(key),
-            uvd.get_data(key) / (uvc.get_gains(ant1) * uvc.get_gains(ant2).conj()).T,
+            uvd.get_data(key) / (uvc.get_gains(ant1).conj() * uvc.get_gains(ant2)).T,
         )
 
 
@@ -652,7 +652,7 @@ def test_uvcalibrate_extra_cal_times(uvcalibrate_data):
 
     np.testing.assert_array_almost_equal(
         uvdcal.get_data(key),
-        uvd.get_data(key) / (uvc.get_gains(ant1) * uvc.get_gains(ant2).conj()).T,
+        uvd.get_data(key) / (uvc.get_gains(ant1).conj() * uvc.get_gains(ant2)).T,
     )
 
 
@@ -690,7 +690,7 @@ def test_uvcalibrate_extra_cal_freqs(uvcalibrate_data):
 
     np.testing.assert_array_almost_equal(
         uvdcal.get_data(key),
-        uvd.get_data(key) / (uvc.get_gains(ant1) * uvc.get_gains(ant2).conj()).T,
+        uvd.get_data(key) / (uvc.get_gains(ant1).conj() * uvc.get_gains(ant2)).T,
     )
 
 
